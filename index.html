@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thu Aung | Server Deployment Master</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: #0f0f0f;
+            --border-color: #333;
+            --neon-blue: #00f3ff;
+            --neon-pink: #bc13fe;
+            --neon-green: #0aff60;
+            --neon-yellow: #fcee0a;
+            --text-bright: #ffffff;
+            --text-gray: #b0b0b0;
+            --code-font: 'JetBrains Mono', monospace;
+            --mm-font: 'Padauk', sans-serif;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-bright);
+            font-family: var(--mm-font);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            background-image: 
+                linear-gradient(rgba(0, 243, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 243, 255, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: radial-gradient(circle, rgba(16,16,16,1) 0%, rgba(5,5,5,1) 100%);
+            border-bottom: 2px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+            margin-bottom: 2rem;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px rgba(0, 243, 255, 0.5));
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-bright);
+            text-shadow: 2px 2px 0px var(--neon-pink);
+        }
+
+        header p { color: var(--neon-green); font-weight: bold; margin-top: 5px; }
+
+        /* Container */
+        .container { max-width: 850px; margin: 0 auto; padding: 0 15px; }
+
+        /* Intro Box */
+        .intro-box {
+            background: rgba(188, 19, 254, 0.1);
+            border-left: 5px solid var(--neon-pink);
+            padding: 15px;
+            margin-bottom: 30px;
+            color: #fff;
+            border-radius: 4px;
+            border: 1px solid rgba(188, 19, 254, 0.3);
+        }
+
+        /* Section */
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            transition: transform 0.2s;
+        }
+        .section:hover { border-color: var(--neon-blue); box-shadow: 0 0 15px rgba(0, 243, 255, 0.1); }
+
+        .section-header {
+            padding: 12px 20px;
+            background: linear-gradient(90deg, #1a1a1a 0%, #0d0d0d 100%);
+            border-bottom: 1px solid #333;
+        }
+
+        .section-header h2 {
+            font-size: 1.1rem;
+            color: var(--neon-yellow);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-body { padding: 20px; }
+
+        /* Command Styles */
+        .cmd-group { margin-bottom: 15px; }
+        
+        .cmd-label {
+            display: block;
+            margin-bottom: 5px;
+            color: var(--neon-green);
+            font-size: 0.9rem;
+            font-family: var(--mm-font);
+        }
+
+        .cmd-row {
+            display: flex;
+            align-items: stretch;
+            justify-content: space-between;
+            background: #000;
+            border: 1px solid #444;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+        .cmd-row:hover { border-color: var(--neon-blue); }
+
+        .cmd-text {
+            font-family: var(--code-font);
+            font-size: 0.9rem;
+            color: var(--neon-blue);
+            padding: 10px 15px;
+            flex-grow: 1;
+            word-break: break-all;
+            display: flex; align-items: center;
+        }
+
+        .copy-btn {
+            background: #222;
+            border: none;
+            border-left: 1px solid #444;
+            color: #fff;
+            width: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+        .copy-btn:hover { background: var(--neon-pink); }
+        .copy-btn.copied { background: var(--neon-green); color: #000; }
+
+        /* File Blocks */
+        .file-block {
+            background: #080808;
+            border: 1px solid #444;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            margin-top: 10px;
+        }
+        .file-header {
+            background: #1a1a1a;
+            padding: 8px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+        .file-name { color: var(--neon-yellow); font-family: var(--code-font); font-size: 0.85rem; }
+        .file-copy-btn {
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            border-radius: 3px;
+        }
+        .file-copy-btn:hover { background: var(--neon-blue); color: #000; }
+        .file-content {
+            padding: 15px;
+            color: #ccc;
+            font-family: var(--code-font);
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            margin: 0;
+            overflow-x: auto;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: var(--text-gray);
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-icon"><i class="fas fa-server"></i></div>
+        <h1>Python Project Deployment</h1>
+        <p>User: Thu Aung</p>
+    </header>
+
+    <div class="container">
+
+        <div class="intro-box">
+            <i class="fas fa-terminal"></i>
+            <strong>Step-by-Step Guide:</strong> 139.59.238.19 Server ပေါ်သို့ Python Project တင်နည်း (Command 41 ခု)။
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2>1. Server Login & Essentials</h2></div>
+            <div class="section-body">
+                
+                <div class="cmd-row">
+                    <div class="cmd-text">ssh root@139.59.238.19</div>
+                    <button class="copy-btn" onclick="copyText(this, 'ssh root@139.59.238.19')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">apt update</div>
+                    <button class="copy-btn" onclick="copyText(this, 'apt update')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">apt upgrade</div>
+                    <button class="copy-btn" onclick="copyText(this, 'apt upgrade')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">apt install python3-pip python3-venv nginx git</div>
+                    <button class="copy-btn" onclick="copyText(this, 'apt install python3-pip python3-venv nginx git')"><i class="far fa-copy"></i></button>
+                </div>
+
+                <div class="cmd-group">
+                    <span class="cmd-label">(SSH Key Setup)</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">cd .ssh/</div>
+                        <button class="copy-btn" onclick="copyText(this, 'cd .ssh/')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="cmd-row">
+                        <div class="cmd-text">ssh-keygen</div>
+                        <button class="copy-btn" onclick="copyText(this, 'ssh-keygen')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="cmd-row">
+                        <div class="cmd-text">nano keygen.pub</div>
+                        <button class="copy-btn" onclick="copyText(this, 'nano keygen.pub')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <span class="cmd-label" style="font-size:0.8rem; color:#888;">* GitHub အကောင့်မှာထည့်ပါ။</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2>2. Project & Environment</h2></div>
+            <div class="section-body">
+                <div class="cmd-row">
+                    <div class="cmd-text">cd /var/www/</div>
+                    <button class="copy-btn" onclick="copyText(this, 'cd /var/www/')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">git clone git@github.com:thuaungownpj/YLA-Ai-Backend.git</div>
+                    <button class="copy-btn" onclick="copyText(this, 'git clone git@github.com:thuaungownpj/YLA-Ai-Backend.git')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">cd Your-Project</div>
+                    <button class="copy-btn" onclick="copyText(this, 'cd Your-Project')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">python3 -m venv venv</div>
+                    <button class="copy-btn" onclick="copyText(this, 'python3 -m venv venv')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">source venv/bin/activate</div>
+                    <button class="copy-btn" onclick="copyText(this, 'source venv/bin/activate')"><i class="far fa-copy"></i></button>
+                </div>
+                
+                <div class="cmd-group">
+                    <span class="cmd-label">(Requirements & Env)</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">pip install -r requirements.txt</div>
+                        <button class="copy-btn" onclick="copyText(this, 'pip install -r requirements.txt')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="cmd-row">
+                        <div class="cmd-text">cp .env.example .env</div>
+                        <button class="copy-btn" onclick="copyText(this, 'cp .env.example .env')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <span class="cmd-label" style="font-size:0.8rem; color:#888;">(nano .env ဖြင့်ပြင်ပါ)</span>
+                </div>
+
+                <div class="cmd-row">
+                    <div class="cmd-text">python manage.py migrate</div>
+                    <button class="copy-btn" onclick="copyText(this, 'python manage.py migrate')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">python manage.py collectstatic</div>
+                    <button class="copy-btn" onclick="copyText(this, 'python manage.py collectstatic')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">pip install gunicorn</div>
+                    <button class="copy-btn" onclick="copyText(this, 'pip install gunicorn')"><i class="far fa-copy"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2>3. Gunicorn Configuration</h2></div>
+            <div class="section-body">
+                
+                <div class="cmd-group">
+                    <span class="cmd-label">18. Socket ဖိုင် ဖန်တီးပါ</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">nano /etc/systemd/system/gunicorn.socket</div>
+                        <button class="copy-btn" onclick="copyText(this, 'nano /etc/systemd/system/gunicorn.socket')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="file-block">
+                        <div class="file-header">
+                            <span class="file-name">Copy Content</span>
+                            <button class="file-copy-btn" onclick="copyContent(this)">Copy</button>
+                        </div>
+                        <pre class="file-content">[Unit]
+Description=gunicorn socket
+
+[Socket]
+ListenStream=/run/gunicorn.sock
+
+[Install]
+WantedBy=sockets.target</pre>
+                    </div>
+                </div>
+
+                <div class="cmd-group">
+                    <span class="cmd-label">19. Service ဖိုင် ဖန်တီးပါ</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">nano /etc/systemd/system/gunicorn.service</div>
+                        <button class="copy-btn" onclick="copyText(this, 'nano /etc/systemd/system/gunicorn.service')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="file-block">
+                        <div class="file-header">
+                            <span class="file-name">Copy Content</span>
+                            <button class="file-copy-btn" onclick="copyContent(this)">Copy</button>
+                        </div>
+                        <pre class="file-content">[Unit]
+Description=gunicorn daemon
+Requires=gunicorn.socket
+After=network.target
+
+[Service]
+User=root
+Group=www-data
+WorkingDirectory=/var/www/YLA-Ai-Backend
+ExecStart=/var/www/YLA-Ai-Backend/venv/bin/gunicorn \
+          --access-logfile - \
+          --workers 3 \
+          --bind unix:/run/gunicorn.sock \
+          core.wsgi:application
+
+[Install]
+WantedBy=multi-user.target</pre>
+                    </div>
+                </div>
+
+                <div class="cmd-row">
+                    <div class="cmd-text">systemctl start gunicorn.socket</div>
+                    <button class="copy-btn" onclick="copyText(this, 'systemctl start gunicorn.socket')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">systemctl enable gunicorn.socket</div>
+                    <button class="copy-btn" onclick="copyText(this, 'systemctl enable gunicorn.socket')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">systemctl status gunicorn.socket</div>
+                    <button class="copy-btn" onclick="copyText(this, 'systemctl status gunicorn.socket')"><i class="far fa-copy"></i></button>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2>4. Nginx Configuration</h2></div>
+            <div class="section-body">
+                
+                <div class="cmd-group">
+                    <span class="cmd-label">23. Nginx Config ဖန်တီးပါ</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">nano /etc/nginx/sites-available/yla_ai_backend</div>
+                        <button class="copy-btn" onclick="copyText(this, 'nano /etc/nginx/sites-available/yla_ai_backend')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="file-block">
+                        <div class="file-header">
+                            <span class="file-name">Copy Content</span>
+                            <button class="file-copy-btn" onclick="copyContent(this)">Copy</button>
+                        </div>
+                        <pre class="file-content">server {
+    listen 80;
+    server_name 129.212.226.180 balthumamathonebuu.store www.balthumamathonebuu.store;
+
+    client_max_body_size 50M;
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location /static/ {
+        alias /var/www/YLA-Ai-Backend/staticfiles/;
+    }
+
+    location /media/ {
+        alias /var/www/YLA-Ai-Backend/media/;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/run/gunicorn.sock;
+    }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="cmd-row">
+                    <div class="cmd-text">ln -s /etc/nginx/sites-available/yla_ai_backend /etc/nginx/sites-enabled</div>
+                    <button class="copy-btn" onclick="copyText(this, 'ln -s /etc/nginx/sites-available/yla_ai_backend /etc/nginx/sites-enabled')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">nginx -t</div>
+                    <button class="copy-btn" onclick="copyText(this, 'nginx -t')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">systemctl restart nginx</div>
+                    <button class="copy-btn" onclick="copyText(this, 'systemctl restart nginx')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">ufw allow 'Nginx Full'</div>
+                    <button class="copy-btn" onclick="copyText(this, 'ufw allow \'Nginx Full\'')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">python manage.py createsuperuser</div>
+                    <button class="copy-btn" onclick="copyText(this, 'python manage.py createsuperuser')"><i class="far fa-copy"></i></button>
+                </div>
+
+                <div class="cmd-group" style="border: 1px dashed var(--neon-yellow); padding: 10px; margin-top: 10px; border-radius: 5px;">
+                    <span class="cmd-label" style="color: var(--neon-yellow);">မှတ်ချက် (Steps 29 & 30):</span>
+                    <p style="font-size: 0.85rem; color: #ccc;">• http://139.59.238.19/admin တွင် ဝင်စစ်ပါ။<br>• Server IP ကို Cloudflare နှင့်ချိတ်ပါ။</p>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2>5. Domain & SSL Setup</h2></div>
+            <div class="section-body">
+                
+                <div class="cmd-row">
+                    <div class="cmd-text">cd /var/www/Your-Project/</div>
+                    <button class="copy-btn" onclick="copyText(this, 'cd /var/www/Your-Project/')"><i class="far fa-copy"></i></button>
+                </div>
+                
+                <div class="cmd-group">
+                    <span class="cmd-label">32. settings.py ပြင်ဆင်ပါ</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">nano core/settings.py</div>
+                        <button class="copy-btn" onclick="copyText(this, 'nano core/settings.py')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="file-block">
+                        <div class="file-header"><span class="file-name">Copy Code</span> <button class="file-copy-btn" onclick="copyContent(this)">Copy</button></div>
+                        <pre class="file-content">ALLOWED_HOSTS = ['139.59.238.19', 'balthumamathonebuu.store', 'www.balthumamathonebuu.store']
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://balthumamathonebuu.store',
+    'https://www.balthumamathonebuu.store'
+]</pre>
+                    </div>
+                </div>
+
+                <div class="cmd-group">
+                    <span class="cmd-label">34. Nginx Server Name ပြင်ဆင်ပါ</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">nano /etc/nginx/sites-available/yla_ai_backend</div>
+                        <button class="copy-btn" onclick="copyText(this, 'nano /etc/nginx/sites-available/yla_ai_backend')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="file-block">
+                        <div class="file-header"><span class="file-name">Copy Line</span> <button class="file-copy-btn" onclick="copyContent(this)">Copy</button></div>
+                        <pre class="file-content">server_name 139.59.238.19 balthumamathonebuu.store www.balthumamathonebuu.store;</pre>
+                    </div>
+                </div>
+
+                <div class="cmd-row">
+                    <div class="cmd-text">nginx -t</div>
+                    <button class="copy-btn" onclick="copyText(this, 'nginx -t')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">systemctl restart nginx</div>
+                    <button class="copy-btn" onclick="copyText(this, 'systemctl restart nginx')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">systemctl restart gunicorn</div>
+                    <button class="copy-btn" onclick="copyText(this, 'systemctl restart gunicorn')"><i class="far fa-copy"></i></button>
+                </div>
+
+                <div class="cmd-group">
+                    <span class="cmd-label">(HTTPS Setup)</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">apt install certbot python3-certbot-nginx</div>
+                        <button class="copy-btn" onclick="copyText(this, 'apt install certbot python3-certbot-nginx')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="cmd-row">
+                        <div class="cmd-text">certbot --nginx -d balthumamathonebuu.store -d www.balthumamathonebuu.store</div>
+                        <button class="copy-btn" onclick="copyText(this, 'certbot --nginx -d balthumamathonebuu.store -d www.balthumamathonebuu.store')"><i class="far fa-copy"></i></button>
+                    </div>
+                </div>
+
+                <div class="cmd-group">
+                    <span class="cmd-label">40. Release Mode (DEBUG = False)</span>
+                    <div class="cmd-row">
+                        <div class="cmd-text">nano core/settings.py</div>
+                        <button class="copy-btn" onclick="copyText(this, 'nano core/settings.py')"><i class="far fa-copy"></i></button>
+                    </div>
+                    <div class="cmd-row">
+                        <div class="cmd-text">systemctl restart gunicorn</div>
+                        <button class="copy-btn" onclick="copyText(this, 'systemctl restart gunicorn')"><i class="far fa-copy"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header"><h2>Extra: Project Structure & Run</h2></div>
+            <div class="section-body">
+                <div class="cmd-row">
+                    <div class="cmd-text">apt install tree -y</div>
+                    <button class="copy-btn" onclick="copyText(this, 'apt install tree -y')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">tree -I 'venv|__pycache__|.git|staticfiles|media'</div>
+                    <button class="copy-btn" onclick="copyText(this, 'tree -I \'venv|__pycache__|.git|staticfiles|media\'')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">tree -I 'venv|__pycache__|.git|staticfiles|media' > project_structure.txt</div>
+                    <button class="copy-btn" onclick="copyText(this, 'tree -I \'venv|__pycache__|.git|staticfiles|media\' > project_structure.txt')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">cat project_structure.txt</div>
+                    <button class="copy-btn" onclick="copyText(this, 'cat project_structure.txt')"><i class="far fa-copy"></i></button>
+                </div>
+                
+                <span class="cmd-label" style="margin-top:15px;">Server Run နည်း</span>
+                <div class="cmd-row">
+                    <div class="cmd-text">source venv/bin/activate</div>
+                    <button class="copy-btn" onclick="copyText(this, 'source venv/bin/activate')"><i class="far fa-copy"></i></button>
+                </div>
+                <div class="cmd-row">
+                    <div class="cmd-text">systemctl restart gunicorn</div>
+                    <button class="copy-btn" onclick="copyText(this, 'systemctl restart gunicorn')"><i class="far fa-copy"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 | Deployment Notes by <b>Thu Aung</b></p>
+        <p style="margin-top:5px; font-size: 0.8rem;">SECURE &bull; PRIVATE &bull; ENCRYPTED</p>
+    </footer>
+
+    <script>
+        function copyText(btn, text) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalIcon = btn.innerHTML;
+                btn.classList.add('copied');
+                btn.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(() => {
+                    btn.innerHTML = '<i class="far fa-copy"></i>';
+                    btn.classList.remove('copied');
+                }, 1500);
+            });
+        }
+
+        function copyContent(btn) {
+            const preBlock = btn.parentElement.nextElementSibling;
+            const text = preBlock.innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                const originalText = btn.innerText;
+                btn.innerText = "Copied!";
+                btn.style.color = "var(--neon-green)";
+                btn.style.borderColor = "var(--neon-green)";
+                setTimeout(() => {
+                    btn.innerText = originalText;
+                    btn.style.color = "var(--neon-blue)";
+                    btn.style.borderColor = "var(--neon-blue)";
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
